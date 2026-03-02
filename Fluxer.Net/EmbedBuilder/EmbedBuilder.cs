@@ -138,10 +138,10 @@ public class EmbedBuilder
 			length += Author?.Name?.Length ?? 0;
 			length += Footer?.Text?.Length ?? 0;
 
-			foreach (var field in Fields)
+			foreach (var @field in Fields)
 			{
-				length += field.Name?.Length ?? 0;
-				length += field.Value?.Length ?? 0;
+				length += @field.Name?.Length ?? 0;
+				length += @field.Value?.Length ?? 0;
 			}
 
 			return length;
@@ -338,12 +338,12 @@ public class EmbedBuilder
 	/// <param name="field">The field builder to add.</param>
 	/// <returns>The current builder.</returns>
 	/// <exception cref="ArgumentException">Field count exceeds <see cref="MaxFieldCount"/>.</exception>
-	public EmbedBuilder AddField(EmbedFieldBuilder field)
+	public EmbedBuilder AddField(EmbedFieldBuilder @field)
 	{
 		if (Fields.Count >= MaxFieldCount)
-			throw new ArgumentException($"Field count must be less than or equal to {MaxFieldCount}.", nameof(field));
+			throw new ArgumentException($"Field count must be less than or equal to {MaxFieldCount}.", nameof(@field));
 
-		Fields.Add(field);
+		Fields.Add(@field);
 		return this;
 	}
 
@@ -357,13 +357,13 @@ public class EmbedBuilder
 	/// <exception cref="ArgumentException">Field count exceeds <see cref="MaxFieldCount"/>.</exception>
 	public EmbedBuilder AddField(string name, object value, bool inline = false)
 	{
-		var field = new EmbedFieldBuilder
+		var @field = new EmbedFieldBuilder
 		{
 			Name = name,
 			Value = value?.ToString() ?? "",
 			IsInline = inline
 		};
-		return AddField(field);
+		return AddField(@field);
 	}
 
 	/// <summary>
@@ -374,9 +374,9 @@ public class EmbedBuilder
 	/// <exception cref="ArgumentException">Field count exceeds <see cref="MaxFieldCount"/>.</exception>
 	public EmbedBuilder AddField(Action<EmbedFieldBuilder> action)
 	{
-		var field = new EmbedFieldBuilder();
-		action(field);
-		return AddField(field);
+		var @field = new EmbedFieldBuilder();
+		action(@field);
+		return AddField(@field);
 	}
 
 	/// <summary>
